@@ -1,9 +1,9 @@
-"use client";
+import {notFound, redirect} from "next/navigation";
+import {findPalette} from "@/lib/palettes";
 
-import Palette from "@/app/components/Palette";
-import React from "react";
-
-export default function PalettePage({params}: {params: Promise<{palette: string}>}) {
-  const {palette} = React.use(params);
-  return <Palette paletteUrl={palette} />;
+/** Palettes used to have their own pages. Keep old links working by opening the solver on that family. */
+export default async function PalettePage({params}: {params: Promise<{palette: string}>}) {
+  const palette = findPalette((await params).palette);
+  if (!palette) notFound();
+  redirect(`/?c=${palette.colors[4].color.slice(1)}`);
 }

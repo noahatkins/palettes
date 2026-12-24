@@ -1,15 +1,12 @@
-"use client";
-
 import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen max-h-screen flex justify-center items-center flex-col">
-      <h1 className="text-secondary text-[3em] m-0">404</h1>
-      <h2 className="text-secondary text-[1em] m-0">Page not Found</h2>
-      <Link href="/" className="cursor-pointer bg-transparent text-secondary border-2 border-secondary mt-[10px] text-[1em] p-[5px] transition-all duration-200 ease-in-out hover:bg-secondary hover:text-primary">
-        Back to Home
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
+      <h1 className="display text-5xl">There's no palette here</h1>
+      <Link href="/" className="bg-ink px-4 py-2 text-sm font-medium text-page hover:opacity-85">
+        Open Palettes
       </Link>
-    </div>
+    </main>
   );
 }
